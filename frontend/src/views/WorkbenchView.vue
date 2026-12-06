@@ -1,5 +1,6 @@
 <template>
-  <section class="page" :data-module="meta.key">
+  <BatchSignPanel v-if="meta.key === 'batch_sign'" />
+  <section v-else class="page" :data-module="meta.key">
     <header class="page-head">
       <div>
         <h2>{{ meta.name }}</h2>
@@ -103,6 +104,7 @@ import {
   moduleMeta,
   runAction as applyAction,
 } from '@/api/backend-service'
+import BatchSignPanel from './BatchSignPanel.vue'
 import type { EntryRow } from '@/data/types'
 
 const props = defineProps<{ moduleKey: string }>()

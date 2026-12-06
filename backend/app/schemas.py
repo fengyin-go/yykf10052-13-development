@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Generic, TypeVar
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 T = TypeVar("T")
 
@@ -22,10 +22,25 @@ class ActionResult(BaseModel):
 
 
 class EntryPayload(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
     values: dict[str, Any] = Field(default_factory=dict)
     remark: str | None = None
+    data: dict[str, Any] = Field(default_factory=dict)
 
 
 class ActionPayload(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
     action: str
+    remark: str | None = None
+    data: dict[str, Any] = Field(default_factory=dict)
+
+
+class DataPayload(BaseModel):
+    """专用领域端点的扩展数据；动作名由路由固定，避免业务判断进入路由层。"""
+
+    model_config = ConfigDict(extra="allow")
+
+    data: dict[str, Any] = Field(default_factory=dict)
     remark: str | None = None
